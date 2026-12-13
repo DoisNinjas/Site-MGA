@@ -1,0 +1,743 @@
+                <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre Dois Mundos — André Neher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #120d1c;
+    --bg-card: rgba(29, 21, 43, 0.84);
+    --bg-subcard: rgba(255, 255, 255, 0.035);
+    --border-subtle: rgba(244, 168, 200, 0.28);
+    --yellow-rose: #ffd15c;
+    --yellow-soft: #ffe8a3;
+    --pink: #f48fb1;
+    --pink-bright: #ff7eb3;
+    --lilac: #c39bff;
+    --lilac-soft: #e2ceff;
+    --text-main: #fbf6ff;
+    --text-muted: #cbbdd9;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 14% 14%, rgba(255, 209, 92, 0.16), transparent 44%),
+      radial-gradient(circle at 86% 20%, rgba(244, 143, 177, 0.18), transparent 46%),
+      radial-gradient(circle at 75% 88%, rgba(195, 155, 255, 0.2), transparent 50%),
+      linear-gradient(155deg, #100b19 0%, #1c132b 52%, #130d1f 100%);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.75;
+    padding: 38px 16px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .ambient-glow {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(75px);
+    z-index: 0;
+    opacity: 0.45;
+  }
+
+  .glow-1 {
+    width: 260px;
+    height: 260px;
+    top: -60px;
+    left: -50px;
+    background: rgba(255, 209, 92, 0.22);
+  }
+
+  .glow-2 {
+    width: 300px;
+    height: 300px;
+    top: 25%;
+    right: -80px;
+    background: rgba(244, 143, 177, 0.22);
+  }
+
+  .glow-3 {
+    width: 280px;
+    height: 280px;
+    bottom: -60px;
+    left: 15%;
+    background: rgba(195, 155, 255, 0.24);
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 720px;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 28px;
+    padding: 44px 36px;
+    box-shadow:
+      0 26px 65px rgba(0, 0, 0, 0.58),
+      0 0 0 1px rgba(255, 209, 92, 0.08) inset;
+  }
+
+  .floral-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .floral-line {
+    height: 1px;
+    width: 56px;
+    background: linear-gradient(90deg, transparent, var(--pink), var(--lilac), var(--yellow-rose), transparent);
+  }
+
+  .rose-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 8px rgba(255, 209, 92, 0.35));
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--yellow-rose), var(--pink-bright), var(--lilac-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--yellow-soft);
+    line-height: 1.15;
+    text-shadow: 0 2px 20px rgba(244, 143, 177, 0.2);
+  }
+
+  .subtitle-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.22rem;
+    font-style: italic;
+    color: var(--lilac-soft);
+    margin-top: 6px;
+  }
+
+  .divider-roses {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px auto 0;
+    color: var(--yellow-rose);
+    font-size: 0.9rem;
+  }
+
+  .divider-roses::before,
+  .divider-roses::after {
+    content: "";
+    width: 52px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 209, 92, 0.65));
+  }
+
+  .divider-roses::after {
+    background: linear-gradient(270deg, transparent, rgba(195, 155, 255, 0.65));
+  }
+
+  .letter p {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 16px;
+  }
+
+  .salutation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-style: italic;
+    color: var(--pink-bright);
+    margin-bottom: 14px !important;
+  }
+
+  .links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 26px 0 32px;
+  }
+
+  .btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 16px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 209, 92, 0.11),
+      rgba(244, 143, 177, 0.1),
+      rgba(195, 155, 255, 0.1)
+    );
+    border: 1px solid rgba(244, 143, 177, 0.3);
+    color: var(--text-main);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  }
+
+  .btn-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow-rose);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 209, 92, 0.2),
+      rgba(244, 143, 177, 0.16),
+      rgba(195, 155, 255, 0.16)
+    );
+    box-shadow: 0 10px 26px rgba(244, 143, 177, 0.16);
+  }
+
+  .btn-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1c1229;
+    background: linear-gradient(135deg, var(--yellow-rose), var(--pink));
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--yellow-soft);
+  }
+
+  .btn-arrow {
+    font-size: 1.15rem;
+    color: var(--pink-bright);
+    transition: transform 0.22s ease, color 0.22s ease;
+  }
+
+  .btn-link:hover .btn-arrow {
+    transform: translateX(4px);
+    color: var(--yellow-rose);
+  }
+
+  .secret-note {
+    background: linear-gradient(135deg, rgba(244, 143, 177, 0.1), rgba(195, 155, 255, 0.09));
+    border-left: 3px solid var(--pink-bright);
+    border-radius: 0 18px 18px 0;
+    padding: 20px 22px;
+    margin: 28px 0;
+    box-shadow: inset 0 0 24px rgba(195, 155, 255, 0.05);
+  }
+
+  .secret-note-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--yellow-rose);
+    margin-bottom: 8px;
+  }
+
+  .secret-note p {
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+    color: var(--text-main);
+  }
+
+  .secret-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--yellow-rose), var(--pink), var(--lilac), transparent);
+    opacity: 0.55;
+    margin: 38px 0;
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .section-heading .eyebrow {
+    margin-bottom: 4px;
+  }
+
+  .section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--lilac-soft);
+  }
+
+  .section-intro {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    max-width: 580px;
+    margin: 0 auto 28px;
+  }
+
+  .identity-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .info-block {
+    background: var(--bg-subcard);
+    border: 1px solid rgba(195, 155, 255, 0.2);
+    border-radius: 18px;
+    padding: 20px 22px;
+    transition: border-color 0.2s ease;
+  }
+
+  .info-block:hover {
+    border-color: rgba(244, 143, 177, 0.38);
+  }
+
+  .info-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--yellow-soft);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-block h3 span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    background: rgba(195, 155, 255, 0.18);
+    color: var(--lilac-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .tag-list li {
+    font-size: 0.86rem;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(244, 143, 177, 0.1);
+    border: 1px solid rgba(244, 143, 177, 0.25);
+    color: var(--text-main);
+  }
+
+  .styled-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .styled-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.94rem;
+    color: var(--text-main);
+  }
+
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 0.75rem;
+    color: var(--yellow-rose);
+  }
+
+  .styled-list strong {
+    color: var(--pink-bright);
+  }
+
+  .identity-quote {
+    margin-top: 22px;
+    padding: 24px 22px;
+    border-radius: 18px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 209, 92, 0.1),
+      rgba(244, 143, 177, 0.1),
+      rgba(195, 155, 255, 0.12)
+    );
+    border: 1px solid rgba(255, 209, 92, 0.28);
+    text-align: center;
+  }
+
+  .identity-quote p {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 12px;
+  }
+
+  .identity-quote p:last-child {
+    margin-bottom: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.28rem;
+    font-style: italic;
+    color: var(--yellow-soft);
+  }
+
+  .keywords-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .keyword-chip {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(195, 155, 255, 0.12);
+    border: 1px solid rgba(195, 155, 255, 0.28);
+    color: var(--lilac-soft);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .keyword-chip:nth-child(3n+1) {
+    background: rgba(255, 209, 92, 0.11);
+    border-color: rgba(255, 209, 92, 0.28);
+    color: var(--yellow-soft);
+  }
+
+  .keyword-chip:nth-child(3n+2) {
+    background: rgba(244, 143, 177, 0.12);
+    border-color: rgba(244, 143, 177, 0.28);
+    color: #ffd6e6;
+  }
+
+  .keyword-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow-rose);
+    color: #ffffff;
+  }
+
+  .closing-block {
+    margin-top: 34px;
+    text-align: center;
+  }
+
+  .closing-roses {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 12px;
+  }
+
+  .signature {
+    margin-top: 14px;
+    text-align: right;
+  }
+
+  .signature p {
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .signature .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--yellow-rose), var(--pink-bright), var(--lilac-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (max-width: 520px) {
+    .container {
+      padding: 28px 20px;
+      border-radius: 22px;
+    }
+
+    h1 {
+      font-size: 2.08rem;
+    }
+
+    .btn-link {
+      padding: 13px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Ícone SVG reutilizável de rosa amarela com toque rosa e lilás -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="yellow-rose-svg">
+        <path d="M16 4c-2.8 0-5 1.9-5.7 4.4C8.8 7.5 7 7.6 5.6 8.8c-1.8 1.5-2 4.1-.7 6 1 1.4 2.8 2.1 4.6 1.8-.3 1.7.2 3.5 1.5 4.7 1.3 1.2 3.1 1.6 4.8 1.1v6.6h2.4v-6.6c1.7.5 3.5.1 4.8-1.1 1.3-1.2 1.8-3 1.5-4.7 1.8.3 3.6-.4 4.6-1.8 1.3-1.9 1.1-4.5-.7-6-1.4-1.2-3.2-1.3-4.7-.4C21 5.9 18.8 4 16 4z" fill="#ffd15c"/>
+        <path d="M16 7.2c-1.9 0-3.5 1.5-3.5 3.4 0 2.6 3.5 5.6 3.5 5.6s3.5-3 3.5-5.6c0-1.9-1.6-3.4-3.5-3.4z" fill="#f7b733"/>
+        <path d="M10.2 24.5c-2.2-.4-4.2.8-4.8 2.8 2.1.6 4.2-.2 5.4-1.8" fill="#c39bff" opacity="0.85"/>
+        <path d="M21.8 24.5c2.2-.4 4.2.8 4.8 2.8-2.1.6-4.2-.2-5.4-1.8" fill="#f48fb1" opacity="0.85"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main class="container">
+    <header class="header">
+      <div class="floral-top" aria-hidden="true">
+        <span class="floral-line"></span>
+        <span class="rose-icon"><svg viewBox="0 0 32 32" width="28" height="28"><use href="#yellow-rose-svg"/></svg></span>
+        <span class="floral-line"></span>
+      </div>
+      <h1>Entre Dois Mundos</h1>
+      <div class="subtitle-author">por André Neher</div>
+      <div class="divider-roses" aria-hidden="true">✦ ✿ ✦</div>
+    </header>
+
+    <section class="letter">
+      <p class="salutation">Amor,</p>
+      <p>
+        Terminei um projetinho especial que eu fiz pensando em nós dois…<br>
+        É um blog chamado <strong>Entre Dois Mundos</strong>, um cantinho só nosso, com músicas, capas e letras.
+      </p>
+      <p>Aqui estão todos os links:</p>
+    </section>
+
+    <nav class="links-grid" aria-label="Links do projeto Entre Dois Mundos">
+      <a class="btn-link" href="https://entredoismundospaula.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer">
+        <div class="btn-left">
+          <span class="badge">01</span>
+          <span class="btn-title">O Site</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-link" href="https://drive.google.com/drive/folders/1O-ONs4ytNmEBd_O9VKQapNNu9jEJf14L" target="_blank" rel="noopener noreferrer">
+        <div class="btn-left">
+          <span class="badge">02</span>
+          <span class="btn-title">As Músicas</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-link" href="https://drive.google.com/drive/folders/1qK4Kbk1Zbq-zXg9FpOttVCA9e-cGlbIg" target="_blank" rel="noopener noreferrer">
+        <div class="btn-left">
+          <span class="badge">03</span>
+          <span class="btn-title">As Capas</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-link" href="https://drive.google.com/file/d/1lef8XMSEtX4BTOhALW86dee3TfQz7PN2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+        <div class="btn-left">
+          <span class="badge">04</span>
+          <span class="btn-title">O Livro com as Letras</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-link" href="https://youtube.com/playlist?list=PLStTjaDgOvGM&si=gwwO111AtHfEkw1O" target="_blank" rel="noopener noreferrer">
+        <div class="btn-left">
+          <span class="badge">05</span>
+          <span class="btn-title">Playlist no YouTube</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-link" href="https://on.soundcloud.com/yL3ik2lrfru8wgIWxX" target="_blank" rel="noopener noreferrer">
+        <div class="btn-left">
+          <span class="badge">06</span>
+          <span class="btn-title">SoundCloud</span>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+    </nav>
+
+    <aside class="secret-note">
+      <span class="secret-note-label">✿ Observação especial</span>
+      <p>
+        Amor, nesse projeto tem aquela parte que eu te falei… é um detalhe que talvez você não perceba de primeira, então vou te contar pra ficar mais fácil de notar porém, como combinamos: <strong>não pula nenhuma parte porque está tudo conectado.</strong>
+      </p>
+      <p>
+        É um momento peculiar: em todo o projeto, o nome da tua amiga é citado duas vezes, sendo que, na segunda vez, por questão de alguns segundos, tem uma leve participação ali. Você só vai entender isso de verdade quando estiver ouvindo com calma. Presta bastante atenção nessa parte, porque esse pequeno detalhe não representa só o canto, e sim ela, além da letra.
+      </p>
+    </aside>
+
+    <hr class="section-divider">
+
+    <section aria-labelledby="identidade-musical">
+      <div class="section-heading">
+        <div class="eyebrow">Estilo Musical</div>
+        <h2 id="identidade-musical">🫠Identidade Musical🫠 André Neher</h2>
+      </div>
+
+      <p class="section-intro">
+        O projeto musical <strong>ENTRE DOIS MUNDOS</strong> reúne diferentes estilos e influências musicais, misturando romantismo, intensidade, reflexão e narrativa.
+      </p>
+
+      <div class="identity-grid">
+        <div class="info-block">
+          <h3><span>01</span> Gêneros musicais principais</h3>
+          <ul class="tag-list">
+            <li>MPB romântica</li>
+            <li>Pop latino (Latin Pop)</li>
+            <li>Rock latino (Latin Rock)</li>
+            <li>Pop Rock</li>
+            <li>Rock acústico</li>
+            <li>Baladas românticas</li>
+            <li>Rap nacional consciente</li>
+            <li>Trap</li>
+            <li>Hip-Hop</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3><span>02</span> Influências musicais</h3>
+          <ul class="styled-list">
+            <li><strong>Alejandro Sanz</strong> — romantismo, interpretação e sonoridade latina.</li>
+            <li><strong>Djavan</strong> — MPB, poesia e harmonia.</li>
+            <li><strong>Tribalistas</strong> — sonoridade brasileira e acústica.</li>
+            <li><strong>Legião Urbana</strong> — rock nacional e letras reflexivas.</li>
+            <li><strong>Racionais MC’s</strong> — rap nacional consciente, narrativa e realidade social.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3><span>03</span> Instrumentos e elementos sonoros</h3>
+          <ul class="styled-list">
+            <li>Violão espanhol e violão de nylon.</li>
+            <li>Guitarra elétrica com solos melódicos e marcantes.</li>
+            <li>Violino em arranjos emocionais e cinematográficos.</li>
+            <li>Piano e teclados.</li>
+            <li>Bateria acústica e eletrônica.</li>
+            <li>Baixo e subgrave 808, especialmente nas faixas de trap.</li>
+            <li>Beats de hip-hop e batidas modernas.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3><span>04</span> Características das músicas</h3>
+          <ul class="styled-list">
+            <li>Letras românticas, profundas e narrativas.</li>
+            <li>Histórias contadas com detalhes e sentimentos reais.</li>
+            <li>Refrões melódicos e marcantes.</li>
+            <li>Alternância entre rap masculino e vocais melódicos.</li>
+            <li>Duetos e harmonias entre vozes masculinas e femininas.</li>
+            <li>Arranjos acústicos, latinos e cinematográficos.</li>
+            <li>Momentos de intensidade com guitarras, violinos e batidas fortes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="identity-quote">
+        <p>
+          <strong>05. Identidade sonora:</strong> A proposta é unir a sensibilidade da MPB, o romantismo da música latina, a força do rock, a profundidade do violino e a expressão do rap e do trap nacional. O resultado é uma identidade musical versátil, que transita entre o amor, a saudade, a reflexão, a intensidade e histórias que parecem cenas de um filme.
+        </p>
+        <p>
+          “ENTRE DOIS MUNDOS — André Neher: uma mistura de estilos, sentimentos e histórias, sem ficar preso a um único gênero musical.”
+        </p>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <section aria-labelledby="palavras-chave">
+      <div class="section-heading">
+        <div class="eyebrow">Essência do Projeto</div>
+        <h2 id="palavras-chave">Palavras-Chave</h2>
+      </div>
+
+      <div class="keywords-cloud">
+        <span class="keyword-chip">Sonhos</span>
+        <span class="keyword-chip">Pensamentos</span>
+        <span class="keyword-chip">Anotações</span>
+        <span class="keyword-chip">Promessas</span>
+        <span class="keyword-chip">Poemas &amp; Destino</span>
+        <span class="keyword-chip">História + Livro Segredo (Sete Chaves)</span>
+        <span class="keyword-chip">Biografia (Paula)</span>
+        <span class="keyword-chip">Romance</span>
+        <span class="keyword-chip">Lugar (Entre Dois Mundos)</span>
+        <span class="keyword-chip">Ligação</span>
+        <span class="keyword-chip">Sorriso</span>
+        <span class="keyword-chip">Trabalhos</span>
+        <span class="keyword-chip">Abraço</span>
+        <span class="keyword-chip">Fotos na Galeria</span>
+        <span class="keyword-chip">Pets</span>
+        <span class="keyword-chip">Amizade + Família (Renato, Aipim, etc.)</span>
+        <span class="keyword-chip">Beijos</span>
+        <span class="keyword-chip">Dividida</span>
+      </div>
+    </section>
+
+    <section class="letter closing-block">
+      <div class="closing-roses" aria-hidden="true">
+        <span class="rose-icon"><svg viewBox="0 0 32 32" width="24" height="24"><use href="#yellow-rose-svg"/></svg></span>
+        <span style="color: var(--pink-bright);">♡</span>
+        <span class="rose-icon"><svg viewBox="0 0 32 32" width="24" height="24"><use href="#yellow-rose-svg"/></svg></span>
+      </div>
+      <p>Espero que você goste. Fiz com muito carinho.</p>
+    </section>
+
+    <footer class="signature">
+      <p>Com amor,</p>
+      <div class="name">André Neher</div>
+    </footer>
+  </main>
+
+</body>
+</html>
+
+
